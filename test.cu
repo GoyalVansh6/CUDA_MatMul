@@ -1,15 +1,26 @@
-#include<iostream>
-#include "main.cu"
+#include <iostream>
+#include <vector>
+#include "matrixmul.cu"
 
-int main(){
+int main() {
     int width = 4;
-    float M[width * width] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
-    float N[width * width] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
-    float P[width * width];
-    matrix_multiplication(M, N, P, width);
-    for(int i = 0; i < width * width; i++){
-        std::cout << P[i] << " ";
+    std::vector<float> M = {1, 2, 3, 4, 
+                            5, 6, 7, 8, 
+                            9, 10, 11, 12, 
+                            13, 14, 15, 16};
+    std::vector<float> N = {1, 2, 3, 4, 
+                            5, 6, 7, 8, 
+                            9, 10, 11, 12, 
+                            13, 14, 15, 16};
+    std::vector<float> P(width * width);
+
+    matrix_multiplication(M, N, P, width, width, width, width);
+
+    for(int i = 0; i < width; i++) {
+        for(int j = 0; j < width; j++) {
+            std::cout << P[i * width + j] << " ";
+        }
+        std::cout << std::endl;
     }
-    std::cout << std::endl;
     return 0;
 }
